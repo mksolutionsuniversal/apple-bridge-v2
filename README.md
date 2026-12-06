@@ -7,7 +7,7 @@
 **A privately operated Model Context Protocol (MCP) integration by MK Universal Solutions Ltd**
 
 ![Status: privately operated](https://img.shields.io/badge/Status-Private%20deployment-18794e?style=for-the-badge)
-![LOCAL: 65 registered tools](https://img.shields.io/badge/LOCAL-65%20registered%20tools-3066be?style=for-the-badge)
+![LOCAL: 68 registered tools](https://img.shields.io/badge/LOCAL-68%20registered%20tools-3066be?style=for-the-badge)
 ![CLOUD: 11 read-only tools](https://img.shields.io/badge/CLOUD-11%20read--only%20tools-286c8e?style=for-the-badge)
 
 **[Overview](#overview) · [Capabilities](#capabilities) · [Architecture](#architecture-local-vs-cloud) · [Privacy](#privacy-and-technical-boundaries) · [Verified status](#verified-operational-status) · [About](#about-this-project)**
@@ -25,7 +25,7 @@ Apple Bridge v2 connects an authorised AI client with supported Apple services. 
 
 The project has **two distinct production systems**:
 
-- **Apple Bridge LOCAL** runs in an authorised macOS user environment. Its last recorded production registry contained **65 MCP tools**, including native Apple app functions, account/person routing, call history, diagnostics and read-only SKS PersonalHealth data access.
+- **Apple Bridge LOCAL** runs in an authorised macOS user environment. Its last recorded production registry contained **68 MCP tools**, including native Apple app functions, account/person routing, call history, diagnostics and SKS PersonalHealth read access and controlled local medication registry operations.
 - **Apple Bridge CLOUD** runs independently in a private Linux-based environment. Its **11 MCP tools are read-only** and serve explicitly authorised Mail, Calendar and Contacts sources using IMAP, CalDAV and CardDAV.
 
 They use **separate private connections**. The Cloud bridge does not mirror the LOCAL feature set and cannot automatically take over an interrupted LOCAL request.
@@ -46,7 +46,7 @@ Some Apple functionality relies on macOS applications, device permissions or a l
 | **Safari** | Supported tab inspection and management | Not available |
 | **Call history** | Available local records, read-only | Not available |
 | **Account and person routing** | Live discovery and explicitly confirmed mappings and aliases | Exact account/service allowlist, read-only |
-| **SKS PersonalHealth** | Read-only local projections, medication-related views and paginated HealthKit history when available | Not available |
+| **SKS PersonalHealth** | Local health projections, paginated HealthKit history and controlled local medication registry operations; no HealthKit writes | Not available |
 | **Diagnostics** | Host and service readiness checks | Server identity and authorised service inventory |
 
 Specific actions depend on the connected client, software version, operating-system permissions, provider availability and the operator's account configuration. **A registered tool is not proof that every possible account, device or write scenario has passed a separate end-to-end test.**
@@ -68,10 +68,10 @@ flowchart TB
 
 | | Last recorded registry | Nature of access |
 | :-- | --: | :-- |
-| **LOCAL** | **65 tools** | Mix of read operations and explicitly authorised actions |
+| **LOCAL** | **68 tools** | Mix of read operations and explicitly authorised actions |
 | **CLOUD** | **11 tools** | Read-only, exact account selection required |
 
-The recorded LOCAL inventory includes SKS tools added after the earlier 53-tool catalogue. HealthKit history availability depends on a separately accepted deployment. Because the interface evolves, this public page intentionally provides the **capability overview rather than a stale, supposedly complete list of tool names**. In the operator's private environment, the current MCP registry remains the definitive tool inventory.
+The 6 December 2026 LOCAL release includes HealthKit history and medication reconciliation. Scoped production acceptance confirms legacy device sync; registration is not individual acceptance of every action. Because the interface evolves, this public page intentionally provides the **capability overview rather than a stale, supposedly complete list of tool names**. In the operator's private environment, the current MCP registry remains the definitive tool inventory.
 
 ## Privacy and technical boundaries
 
@@ -89,13 +89,13 @@ The project emphasises clear separation of responsibilities:
 
 | Check | Recorded result |
 | :-- | :-- |
-| **LOCAL · 17–18 November 2026** | 65 tools registered. Earlier connected-client acceptance and basic diagnostics passed. The Mac-dependent endpoint may intentionally be offline. |
+| **LOCAL · 6 December 2026** | 68 tools registered, basic diagnostics 9/9, scoped Apple and health reads and physical device synchronisation passed. The Mac-dependent endpoint may intentionally be offline. |
 | **CLOUD 2.4.0 · 25 November 2026** | Deployment health and the existing secure client connection were verified. The installed ChatGPT plugin worked without reinstallation. |
 | **CLOUD tool and service inventory** | 11 read-only MCP tools. Authorised service counts were 5 Mail / 3 Calendar / 1 Contacts. |
 | **CLOUD read checks** | Sample Calendar event reads passed on all three accounts. Calendar discovery preserved all collections and their provider names and added component metadata. Sample Mail and Contacts reads passed. |
 | **CLOUD source checks for 2.4.0** | Synthetic MCP tests, Linux image build and dependency advisory audit passed. |
 
-The LOCAL count describes registered tools. Each workflow requires its own validation.
+The LOCAL count describes registered tools. Each workflow requires its own validation. LOCAL is in maintenance after scoped acceptance; the independent CLOUD status remains the dated 25 November checkpoint.
 These are dated observations of privately operated systems.
 
 ## About this project
